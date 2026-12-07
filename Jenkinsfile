@@ -1,6 +1,10 @@
 pipeline {
     agent any 
-
+           environment {
+        DOCKER_HUB_USER = "devopsaditya123"
+        IMAGE_NAME = "${DOCKER_HUB_USER}/twoapp"
+        IMAGE_TAG = "v1"
+    }
     stages {
         stage("1. Git Checkout") {
             steps {
