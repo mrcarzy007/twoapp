@@ -22,7 +22,7 @@ pipeline {
         
         stage("3. Push to Docker Hub") {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'docker-hub-pass', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                withCredentials([usernamePassword(credentialsId: 'docker-cred', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
                     sh 'echo $PASS | docker login -u $USER --password-stdin'
                     sh "docker push devopsaditya123/twoapp:v1"
                 }
